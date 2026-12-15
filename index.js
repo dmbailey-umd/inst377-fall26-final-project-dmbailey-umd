@@ -14,7 +14,7 @@ const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
-const deadlockUrl = 'https://api.deadlock-api.com';
+const deadlock_url = 'https://api.deadlock-api.com';
 
 app.get('/', (req, res) => {
   res.sendFile('website_modules/home_page.html', { root: __dirname });
@@ -23,28 +23,28 @@ app.get('/', (req, res) => {
 app.get('/api/heroes', async (req, res) => {
   console.log('Attempting to get hero data');
 
-  const sevenDaysAgo = Math.floor(Date.now() / 1000) - 7 * 86400;
+  const seven_days_ago = Math.floor(Date.now() / 1000) - 7 * 86400;
 
-  const heroResponse = await fetch(deadlockUrl + '/v1/assets/heroes');
-  const statsResponse = await fetch(
-    deadlockUrl +
+  const hero_response = await fetch(deadlock_url + '/v1/assets/heroes');
+  const stats_response = await fetch(
+    deadlock_url +
       '/v1/analytics/hero-stats?game_mode=normal&min_unix_timestamp=' +
-      sevenDaysAgo
+      seven_days_ago
   );
 
-  const allHeroes = await heroResponse.json();
-  const stats = await statsResponse.json();
+  const all_heroes = await hero_response.json();
+  const all_stats = await stats_response.json();
 
   const heroes = [];
-  for (let i = 0; i < allHeroes.length; i++) {
+  for (let i = 0; i < all_heroes.length; i++) {
     heroes.push({
-      id: allHeroes[i].id,
-      name: allHeroes[i].name,
-      images: allHeroes[i].images,
+      id: all_heroes[i].id,
+      name: all_heroes[i].name,
+      images: all_heroes[i].images,
     });
   }
 
-  res.json({ heroes: heroes, stats: stats });
+  res.json({ heroes: heroes, stats: all_stats });
 });
 
 app.get('/api/notes', async (req, res) => {
@@ -71,16 +71,16 @@ app.post('/api/notes', async (req, res) => {
   console.log('Attempting to add Note');
   console.log(`Request: ${JSON.stringify(req.body)}`);
 
-  const heroId = req.body.heroId;
-  const heroName = req.body.heroName;
+  const hero_id = req.body.heroId;
+  const hero_name = req.body.heroName;
   const note = req.body.note;
 
   const { data, error } = await supabase
     .from('notes')
     .insert([
       {
-        hero_id: heroId,
-        hero_name: heroName,
+        hero_id: hero_id,
+        hero_name: hero_name,
         note: note,
       },
     ])

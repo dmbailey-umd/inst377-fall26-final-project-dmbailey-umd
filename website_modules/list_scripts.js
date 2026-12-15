@@ -23,15 +23,15 @@ async function load_notes() {
   return await get_json("/api/notes");
 }
 
-async function save_notes(heroId, heroName, note) {
+async function save_notes(hero_id, hero_name, note) {
   const website_response = await fetch("/api/notes", {
     method: "POST",
     headers: {
       "content-type": "application/json"
     },
     body: JSON.stringify({
-      heroId: heroId,
-      heroName: heroName,
+      heroId: hero_id,
+      heroName: hero_name,
       note: note
     })
   });
@@ -112,15 +112,15 @@ function build_rows(assets, stats, keys) {
       wins: stat.wins,
       losses: stat.losses,
       games: counts,
-      winRate: win_rate,
-      pickRate: pick_rate
+      win_rate: win_rate,
+      pick_rate: pick_rate
     };
 
     rows.push(row);
   }
 
   rows.sort(function(a, b) {
-    return b.winRate - a.winRate;
+    return b.win_rate - a.win_rate;
   });
 
   for (let i = 0; i < rows.length; i++) {
@@ -138,42 +138,42 @@ function build_rows(assets, stats, keys) {
 }
 
 function build_tables(elements, rows) {
-  let tableHTML = "";
+  let table_html = "";
 
-  tableHTML += "<table>";
-  tableHTML += "<tr>";
-  tableHTML += "<th>Name</th>";
-  tableHTML += "<th>Tier</th>";
-  tableHTML += "<th>Win Rate</th>";
-  tableHTML += "<th>Pick Rate</th>";
-  tableHTML += "<th>Win-Loss</th>";
-  tableHTML += "</tr>";
+  table_html += "<table>";
+  table_html += "<tr>";
+  table_html += "<th>Name</th>";
+  table_html += "<th>Tier</th>";
+  table_html += "<th>Win Rate</th>";
+  table_html += "<th>Pick Rate</th>";
+  table_html += "<th>Win-Loss</th>";
+  table_html += "</tr>";
 
   for (let i = 0; i < rows.length; i++) {
     const row = rows[i];
 
-    tableHTML += "<tr>";
-    tableHTML += "<td>" + row.name + "</td>";
-    tableHTML += "<td>" + row.tier + "</td>";
-    tableHTML += "<td>" + percentages(row.winRate) + "</td>";
-    tableHTML += "<td>" + percentages(row.pickRate) + "</td>";
-    tableHTML += "<td>" + row.wins + "-" + row.losses + "</td>";
-    tableHTML += "</tr>";
+    table_html += "<tr>";
+    table_html += "<td>" + row.name + "</td>";
+    table_html += "<td>" + row.tier + "</td>";
+    table_html += "<td>" + percentages(row.win_rate) + "</td>";
+    table_html += "<td>" + percentages(row.pick_rate) + "</td>";
+    table_html += "<td>" + row.wins + "-" + row.losses + "</td>";
+    table_html += "</tr>";
   }
 
-  tableHTML += "</table>";
+  table_html += "</table>";
 
-  elements.innerHTML = tableHTML;
+  elements.innerHTML = table_html;
 }
 
 async function add_notes() {
   const selects = document.getElementById("hero_select");
   const notes = document.getElementById("note");
 
-  const heroId = Number(selects.value);
-  const heroName = selects.options[selects.selectedIndex].text;
+  const hero_id = Number(selects.value);
+  const hero_name = selects.options[selects.selectedIndex].text;
 
-  await save_notes(heroId, heroName, notes.value);
+  await save_notes(hero_id, hero_name, notes.value);
 
   notes.value = "";
 
@@ -204,19 +204,19 @@ async function display_heroes() {
 
   const rows = build_rows(data.heroes, data.stats, "hero_id");
 
-  let slidesHTML = "";
+  let slides_html = "";
 
   for (let i = 0; i < 8 && i < rows.length; i++) {
     const hero = rows[i];
 
-    slidesHTML += "<li class='splide__slide slide'>";
-    slidesHTML += "<img src='" + get_image(hero) + "' alt=''>";
-    slidesHTML += "<br>" + hero.name;
-    slidesHTML += "<br>" + percentages(hero.winRate) + " win rate";
-    slidesHTML += "</li>";
+    slides_html += "<li class='splide__slide slide'>";
+    slides_html += "<img src='" + get_image(hero) + "' alt=''>";
+    slides_html += "<br>" + hero.name;
+    slides_html += "<br>" + percentages(hero.win_rate) + " win rate";
+    slides_html += "</li>";
   }
 
-  document.getElementById("slides").innerHTML = slidesHTML;
+  document.getElementById("slides").innerHTML = slides_html;
 
   const sliders = new Splide(".splide", {
     perPage: 4,
@@ -229,7 +229,7 @@ async function display_heroes() {
   const names = [];
 
   for (let i = 0; i < 10 && i < rows.length; i++) {
-    rates.push(Math.round(rows[i].winRate * 1000) / 10);
+    rates.push(Math.round(rows[i].win_rate * 1000) / 10);
     names.push(rows[i].name);
   }
 
