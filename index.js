@@ -1,7 +1,6 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const supabaseClient = require('@supabase/supabase-js');
-const { isValidStateAbbreviation } = require('usa-state-validator');
 const dotenv = require('dotenv');
 
 const app = express();
@@ -9,21 +8,52 @@ const port = 3000;
 dotenv.config();
 
 app.use(bodyParser.json());
-app.use(express.static(__dirname + '/public'));
+app.use(express.static(__dirname + '/website_modules'));
 
-// Initialize Supabase Client
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
+const deadlockUrl = 'https://api.deadlock-api.com';
+
 app.get('/', (req, res) => {
-  res.sendFile('public/Customers.html', { root: __dirname });
+  res.sendFile('website_modules/home_page.html', { root: __dirname });
 });
 
-app.get('/customers', async (req, res) => {
-  console.log('Attempting to get all Customers');
+app.get('/api/heroes', async (req, res) => {
+  console.log('Attempting to get hero data');
 
-  const { data, error } = await supabase.from('customer').select();
+  const sevenDaysAgo = Math.floor(Date.now() / 1000) - 7 * 86400;
+
+  const heroResponse = await fetch(deadlockUrl + '/v1/assets/heroes');
+  const statsResponse = await fetch(
+    deadlockUrl +
+      '/v1/analytics/hero-stats?game_mode=normal&min_unix_timestamp=' +
+      sevenDaysAgo
+  );
+
+  const allHeroes = await heroResponse.json();
+  const stats = await statsResponse.json();
+
+  const heroes = [];
+  for (let i = 0; i < allHeroes.length; i++) {
+    heroes.push({
+      id: allHeroes[i].id,
+      name: allHeroes[i].name,
+      images: allHeroes[i].images,
+    });
+  }
+
+  res.json({ heroes: heroes, stats: stats });
+});
+
+app.get('/api/notes', async (req, res) => {
+  console.log('Attempting to get all Notes');
+
+  const { data, error } = await supabase
+    .from('notes')
+    .select()
+    .order('created_at', { ascending: false });
 
   if (error) {
     console.log(`Error: ${JSON.stringify(error)}`);
@@ -37,30 +67,21 @@ app.get('/customers', async (req, res) => {
   }
 });
 
-app.post('/customer', async (req, res) => {
-  console.log('Attempting to add Customer');
+app.post('/api/notes', async (req, res) => {
+  console.log('Attempting to add Note');
   console.log(`Request: ${JSON.stringify(req.body)}`);
 
-  const firstName = req.body.firstName;
-  const lastName = req.body.lastName;
-  const state = req.body.state;
-
-  if (!isValidStateAbbreviation(state)) {
-    console.log(`State: ${state} is Invalid`);
-    res.statusCode = 400;
-    res.json({
-      message: `${state} is not a valid 2 Letter Abbreviation for a state`,
-    });
-    return;
-  }
+  const heroId = req.body.heroId;
+  const heroName = req.body.heroName;
+  const note = req.body.note;
 
   const { data, error } = await supabase
-    .from('customer')
+    .from('notes')
     .insert([
       {
-        customer_first_name: firstName,
-        customer_last_name: lastName,
-        customer_state: state,
+        hero_id: heroId,
+        hero_name: heroName,
+        note: note,
       },
     ])
     .select();

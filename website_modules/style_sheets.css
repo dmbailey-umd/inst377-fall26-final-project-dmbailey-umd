@@ -1,0 +1,44 @@
+body {
+  font-family: Arial, sans-serif;
+  margin-left: 20px;
+  margin-right: 20px;
+  max-width: 900px;
+}
+
+a {
+  color: blue;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th {
+  border: 1px solid gray;
+  padding: 5px;
+  background-color: lightgray;
+}
+
+td {
+  border: 1px solid gray;
+  padding: 5px;
+}
+
+.slide {
+  text-align: center;
+}
+
+.slide img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.splide__list {
+  height: auto;
+}
+
+#chart_box {
+  width: 600px;
+  max-width: 100%;
+}

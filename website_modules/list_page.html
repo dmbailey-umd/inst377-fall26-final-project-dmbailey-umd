@@ -1,0 +1,59 @@
+<html>
+
+<head>
+  <title>INST377: Tier List</title>
+  <link rel = "stylesheet" href = "https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+  <link rel = "stylesheet" href = "style_sheets.css">
+</head>
+
+<body>
+  <p>
+    <a href = "home_page.html">Home</a> 
+    <a href = "about_page.html">About</a> 
+    <a href = "list_page.html">List</a>
+  </p>
+
+  <h1>Deadlock Tier List</h1>
+
+  <div class = "splide">
+    <div class = "splide__track">
+      <ul class = "splide__list" id="slides"></ul>
+    </div>
+  </div>
+
+  <h2>Top Heroes:</h2>
+
+  <div id = "chart_box">
+    <canvas id = "win_chart"></canvas>
+  </div>
+
+  <h2>Track Deadlock Wins/Notes...</h2>
+
+  <form id = "note_form">
+    <label for = "hero_select">Hero:</label>
+    <select id = "hero_select"></select>
+
+    <br>
+
+    <label for = "note">Note:</label>
+    <input type = "text" id = "note" maxlength = "200">
+
+    <br>
+
+    <input type = "submit" value = "Save Note">
+  </form>
+
+  <h2>My Deadlock Wins/Notes...</h2>
+
+  <ul id="note_list"></ul>
+
+  <h2>All Heroes:</h2>
+
+  <div id="hero_out">Loading...</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+  <script src="list_scripts.js"></script>
+</body>
+
+</html>
