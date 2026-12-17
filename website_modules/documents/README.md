@@ -23,15 +23,7 @@
 - "hero_name": (text)
 - "note": (text)
 
-### Dependencies:
-
-- Node.js
-- Chart.js
-- Splider.js
-- Supabase
-- Vercel
-
-### Running:
+### Deployment:
 
 1. Push the repository to GitHub
 2. Import the repository on Vercel
@@ -48,8 +40,21 @@
 
 - "http://localhost:3000"
 
+### Dependencies:
+
+- Node.js
+- Chart.js
+- Splider.js
+- Supabase
+- Vercel
+
 ### API:
 
 - "GET/api/heroes": Gets information from the Deadlock API.
 - "GET/api/notes": Gets saved notes from the Supabase database.
 - "POST/api/notes": Saves new notes to the Supabase database.
+
+### Bugs:
+
+- Notes are shared by all users, there isn't sign-in functionality.
+- Notes aren't verified at all, susceptible to SQL/HTML injections.
