@@ -1,21 +1,36 @@
-# 1st-Half of README
+# inst377-fall26-final-project-dmbailey-umd
 
-1. 
-2. 
-3. 
+## 1st-Half of README
 
-# 2nd-Half of README
+1. Deadlock Tier List
+2. Website that ranks heroes from the game "Deadlock" by Valve, into tiers based on their win-rates. Overall, the "List" page provides this functionality by displaying the heroes with the highest win-rates using sliders and charts, as well as a table with all of the heroes and their statistics. Additionally, users are able to store and save notes on the website about anything related to Deadlock, including heroes that they like or dislike, and their wins and losses with those heroes. Information about the Heroes are pulled from the external Deadlock API, and the notes are stored and saved using a Supabase database.
+3. Website is suitable for desktop browers, and I haven't done any type of designing or developing for mobile browers.
 
-1. 
-2.
-3.
+## 2nd-Half of README
 
-4A.
-4B.
-4C.
-4D.
-4E.
+### Installation:
 
-5.
-6.
-7.
+1. Install Git library
+2. Install Node library
+3. Clone the repository
+4. Create an ".env" file with the following fields...
+
+- SUPABASE_URL = [YOUR URL]
+- SUPABASE_KEY = [YOUR KEY]
+
+5. Create a table in Supabase with the following fields...
+
+- "id": (int8)
+- "hero_id": (int4)
+- "hero_name": (text)
+- "note": (text)
+
+### Dependencies:
+
+- Node.js
+- Chart.js
+- Splider.js
+- Supabase
+- Vercel
+
+### API:
