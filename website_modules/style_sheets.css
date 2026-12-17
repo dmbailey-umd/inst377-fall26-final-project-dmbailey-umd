@@ -1,5 +1,7 @@
 body {
-  font-family: Arial, sans-serif;
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 18px;
+  line-height: 1.6;
   margin-left: 20px;
   margin-right: 20px;
   max-width: 900px;
@@ -7,6 +9,29 @@ body {
 
 a {
   color: blue;
+}
+
+h1 {
+  border-bottom: 1px solid lightgray;
+  padding-bottom: 4px;
+}
+
+h1 {
+  font-size: 22px;
+}
+
+h2 {
+  border-bottom: 1px solid lightgray;
+  padding-bottom: 4px;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+input, select, button {
+  font-family: inherit;
+  font-size: inherit;
 }
 
 table {
@@ -17,6 +42,7 @@ th {
   border: 1px solid gray;
   padding: 5px;
   background-color: lightgray;
+  text-align: left;
 }
 
 td {
