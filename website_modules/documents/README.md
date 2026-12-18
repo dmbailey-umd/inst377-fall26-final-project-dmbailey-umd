@@ -58,3 +58,5 @@
 
 - Notes are shared by all users, there isn't sign-in functionality.
 - Notes aren't verified at all, susceptible to SQL/HTML injections.
+
+https://inst377-fall26-final-project-dmbail-sage.vercel.app/
